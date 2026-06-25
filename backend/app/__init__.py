@@ -1,8 +1,14 @@
 from flask import Flask
 
 from app.config import Config
+from app.extensions import db
+from app.extensions import jwt
+from app.extensions import bcrypt
+from app.extensions import migrate
 
-from app.extensions import db, jwt, bcrypt, migrate
+from app.models import User
+
+from app.routes.health import health_bp
 
 
 def create_app():
@@ -18,5 +24,7 @@ def create_app():
     bcrypt.init_app(app)
 
     migrate.init_app(app, db)
+
+    app.register_blueprint(health_bp)
 
     return app
